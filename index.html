@@ -191,6 +191,46 @@
     .meta.mt14 { margin-top: 14px; }
     .meta.mtn6 { margin-top: -6px; }
 
+    /* Novedades colapsables: el historial de versiones no opaca la presentación */
+    details.novedades {
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      background: #fbfdfc;
+      margin: 8px 0 18px;
+    }
+    details.novedades summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 14px;
+      font-size: .92rem;
+      font-weight: 600;
+      color: var(--verde-oscuro);
+      user-select: none;
+    }
+    details.novedades summary::-webkit-details-marker { display: none; }
+    details.novedades summary::after {
+      content: "▸";
+      margin-left: auto;
+      color: var(--suave);
+      transition: transform 150ms ease;
+    }
+    details.novedades[open] summary::after { transform: rotate(90deg); }
+    details.novedades[open] summary { border-bottom: 1px solid var(--borde); }
+    details.novedades summary:hover, details.novedades summary:focus-visible { color: var(--verde); }
+    details.novedades .contenido { padding: 10px 16px 14px; }
+    details.novedades .contenido p { font-size: .95rem; }
+    details.novedades .contenido h4 {
+      margin: 14px 0 6px;
+      font-size: .82rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--suave);
+    }
+    html[data-tema="oscuro"] details.novedades { background: #1b2a26; }
+
     /* Tema oscuro: los colores duros que la v4 no tenía en variables */
     html[data-tema="oscuro"] header {
       background: linear-gradient(145deg, #0b4f43, #062f28);
@@ -280,38 +320,41 @@
         Versión vigente: 1.10.4 (versionCode 41).
       </p>
 
-      <p class="meta mtn6">Novedades de 1.10.4: el comprobante en PDF ya sale
-      completo —con caja, vendedor y todos los montos—; el informe de cuadratura
-      se entrega como tabla legible, con cada cifra bajo su título; al agregar un
-      producto por código la app pita y vibra según tus ajustes; el carrito
-      muestra la foto de cada producto y la amplía con un toque antes de cobrar;
-      y el diálogo de cobro tiene las acciones claras y separadas, con una nueva
-      opción para guardar el PDF en Descargas sin compartirlo. Sigue sin permisos
-      de red.</p>
-
-      <p>Al recargar el stock teórico de una revisión de diferencias se conservan
-        los conteos ya ingresados: solo se actualiza el teórico de los productos
-        que ya estaban en la revisión y el aviso de actualizar desaparece al
-        confirmar la carga. Si un producto ya escaneado se vuelve a escanear, la
-        app pregunta cuántas unidades nuevas sumar en lugar de agregar una en
-        silencio (en la revisión de cubetas el flujo sigue igual). La calculadora
-        flotante con «Usar resultado» está disponible en cubetas, inventario,
-        diferencias y consulta de código, y las fichas muestran miniaturas de
-        producto sin conexión, con ícono bajo demanda o miniatura visible en la
-        lista desde Ajustes.</p>
-
-      <p>Los informes se pueden guardar en el dispositivo desde todos los
-        reportes (cubetas, inventario y diferencias, en CSV y PDF) y son
-        idénticos a los compartidos. La revisión de diferencias indica el sector
-        donde se contó cada producto, y el maestro de productos se actualiza a
-        la última lista de la farmacia. Si aparece un código que no está en el
-        maestro, se puede identificar a mano o asociar a un producto existente
-        desde el aviso, sin volver a escanear.</p>
-
-      <p>La pantalla se mantiene en vertical por defecto, para que el teléfono
-        no gire por accidente mientras se escanea o se cuenta. Si prefieres que
-        gire con el celular, la rotación es opcional desde Ajustes, con el
-        interruptor «Permitir rotación (horizontal)», y se aplica al instante.</p>
+      <details class="novedades">
+        <summary>Novedades de 1.10.4 — ver el detalle</summary>
+        <div class="contenido">
+          <p>El comprobante en PDF ya sale completo —con caja, vendedor y todos
+            los montos—; el informe de cuadratura se entrega como tabla legible,
+            con cada cifra bajo su título; al agregar un producto por código la
+            app pita y vibra según tus ajustes; el carrito muestra la foto de
+            cada producto y la amplía con un toque antes de cobrar; y el
+            diálogo de cobro tiene las acciones claras y separadas, con una
+            nueva opción para guardar el PDF en Descargas sin compartirlo.
+            Sigue sin permisos de red.</p>
+          <h4>Versiones anteriores</h4>
+          <p>Al recargar el stock teórico de una revisión de diferencias se conservan
+            los conteos ya ingresados: solo se actualiza el teórico de los productos
+            que ya estaban en la revisión y el aviso de actualizar desaparece al
+            confirmar la carga. Si un producto ya escaneado se vuelve a escanear, la
+            app pregunta cuántas unidades nuevas sumar en lugar de agregar una en
+            silencio (en la revisión de cubetas el flujo sigue igual). La calculadora
+            flotante con «Usar resultado» está disponible en cubetas, inventario,
+            diferencias y consulta de código, y las fichas muestran miniaturas de
+            producto sin conexión, con ícono bajo demanda o miniatura visible en la
+            lista desde Ajustes.</p>
+          <p>Los informes se pueden guardar en el dispositivo desde todos los
+            reportes (cubetas, inventario y diferencias, en CSV y PDF) y son
+            idénticos a los compartidos. La revisión de diferencias indica el sector
+            donde se contó cada producto, y el maestro de productos se actualiza a
+            la última lista de la farmacia. Si aparece un código que no está en el
+            maestro, se puede identificar a mano o asociar a un producto existente
+            desde el aviso, sin volver a escanear.</p>
+          <p>La pantalla se mantiene en vertical por defecto, para que el teléfono
+            no gire por accidente mientras se escanea o se cuenta. Si prefieres que
+            gire con el celular, la rotación es opcional desde Ajustes, con el
+            interruptor «Permitir rotación (horizontal)», y se aplica al instante.</p>
+        </div>
+      </details>
 
       <h3>Recepción de pedidos (cubetas)</h3>
       <p>Se identifica la cubeta con su código, pedido y nota, y luego se escanea
