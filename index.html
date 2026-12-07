@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Asistente de Revisión: app Android 100% offline para farmacia. Recepción de pedidos (cubetas) e inventario por sectores, con escaneo de códigos de barra e informes PDF/CSV. Sin publicidad ni rastreo.">
+  <meta name="description" content="Asistente de Revisión: app Android 100% offline para farmacia. Recepción de pedidos (cubetas), inventario por sectores, venta manual y diferencias de stock, con escaneo de códigos de barra e informes PDF/CSV. Sin publicidad ni rastreo.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#00695c">
   <title>Asistente de Revisión: app Android offline</title>
@@ -251,8 +251,8 @@
   <header>
     <h1>Asistente de Revisión</h1>
     <p>App Android 100% offline para farmacia: recepción de pedidos (cubetas),
-      inventario por sectores y revisión de diferencias contra el stock del
-      sistema, con escaneo de códigos de barra e informes PDF/CSV.</p>
+      inventario por sectores, venta manual y revisión de diferencias contra el
+      stock del sistema, con escaneo de códigos de barra e informes PDF/CSV.</p>
   </header>
 
   <nav aria-label="Secciones">
@@ -356,6 +356,24 @@
           faltantes, sobrantes y neto.</li>
         <li>Historial editable, reconteo de solo las diferencias e informes en
           PDF y CSV.</li>
+      </ul>
+
+      <h3>Venta manual</h3>
+      <p>Se activa en Ajustes y la barra pasa a CUBETAS y VENTA: el carrito se
+        arma con lo que se escanea o se busca, y al cobrar queda el comprobante
+        del cliente.</p>
+      <ul>
+        <li>Carrito por código, EAN o nombre del producto, con la miniatura de
+          cada ítem, control de cantidades, descuento general y descuento por
+          línea.</li>
+        <li>Comprobante no tributario de 80 mm en PDF, con caja, vendedor y todos
+          los montos; también se puede imprimir en impresora térmica por
+          Bluetooth.</li>
+        <li>Cierre en efectivo con redondeo y vuelto, o con tarjeta y número de
+          operación.</li>
+        <li>Informe de cuadratura del día en PDF y CSV, y guardado del
+          comprobante en PDF directo en Descargas, sin pasar por el selector de
+          compartir.</li>
       </ul>
 
       <h3>Historiales y gestión por lotes</h3>
@@ -494,6 +512,22 @@
               loading="lazy" decoding="async">
           </a>
           <figcaption>Diferencias de inventario: stock importado desde el punto de venta.</figcaption>
+        </figure>
+        <figure>
+          <a href="capturas/12-venta-carrito.webp" target="_blank" rel="noopener">
+            <img src="capturas/12-venta-carrito.webp" width="720" height="1560"
+              alt="Carrito de la venta manual con la miniatura de cada producto, cantidades y totales"
+              loading="lazy" decoding="async">
+          </a>
+          <figcaption>Venta: cada producto con su foto, cantidad y total.</figcaption>
+        </figure>
+        <figure>
+          <a href="capturas/13-venta-cobro.webp" target="_blank" rel="noopener">
+            <img src="capturas/13-venta-cobro.webp" width="720" height="1560"
+              alt="Diálogo de cobro en efectivo con las acciones Guardar y Guardar y descargar PDF"
+              loading="lazy" decoding="async">
+          </a>
+          <figcaption>Cobro con las acciones separadas: guardar, descargar PDF o compartir.</figcaption>
         </figure>
       </div>
       <p class="meta mt14">
